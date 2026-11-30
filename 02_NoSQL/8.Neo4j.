@@ -1,0 +1,86 @@
+
+// Create Nodes
+
+CREATE (:Student {id:101,name:'Aarya',age:18,city:'Panvel'});
+
+CREATE (:Student {id:102,name:'Rahul',age:19,city:'Mumbai'});
+
+CREATE (:Student {id:103,name:'Sneha',age:18,city:'Pune'});
+
+CREATE (:Course {courseId:1,name:'BCA Data Science'});
+
+CREATE (:Course {courseId:2,name:'Python'});
+
+
+// Display All Nodes
+MATCH (n)
+RETURN n;
+
+
+// Create Relationships
+MATCH (s:Student {name:'Aarya'}),(c:Course {name:'Python'})
+CREATE (s)-[:ENROLLED_IN]->(c);
+
+MATCH (s:Student {name:'Rahul'}),(c:Course {name:'BCA Data Science'})
+CREATE (s)-[:ENROLLED_IN]->(c);
+
+MATCH (s:Student {name:'Sneha'}),(c:Course {name:'Python'})
+CREATE (s)-[:ENROLLED_IN]->(c);
+
+
+// Display Students
+MATCH (s:Student)
+RETURN s;
+
+
+// Display Courses
+MATCH (c:Course)
+RETURN c;
+
+
+// Display Relationships
+MATCH (s:Student)-[r:ENROLLED_IN]->(c:Course)
+RETURN s,r,c;
+
+
+// Filter Records
+MATCH (s:Student)
+WHERE s.city='Mumbai'
+RETURN s;
+
+MATCH (s:Student)
+WHERE s.age>=18
+RETURN s;
+
+
+// Update Property
+MATCH (s:Student {name:'Aarya'})
+SET s.city='Navi Mumbai'
+RETURN s;
+
+
+// Add New Property
+MATCH (s:Student {name:'Rahul'})
+SET s.marks=85
+RETURN s;
+
+
+// Remove Property
+MATCH (s:Student {name:'Rahul'})
+REMOVE s.marks
+RETURN s;
+
+
+// Delete Relationship
+MATCH (:Student {name:'Sneha'})-[r:ENROLLED_IN]->(:Course)
+DELETE r;
+
+
+// Delete Node
+MATCH (s:Student {name:'Sneha'})
+DELETE s;
+
+
+// Delete Node with Relationship
+MATCH (n)
+DETACH DELETE n;
