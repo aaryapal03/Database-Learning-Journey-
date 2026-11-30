@@ -1,0 +1,183 @@
+
+// Create / Switch Database
+use collegeDB
+
+// Create Collection
+db.createCollection("students")
+
+// Insert Documents
+db.students.insertMany([
+{student_id:101,name:"Aarya",age:18,city:"Panvel",course:"BCA",marks:92},
+{student_id:102,name:"Rahul",age:19,city:"Mumbai",course:"BCA",marks:85},
+{student_id:103,name:"Sneha",age:18,city:"Pune",course:"BSc",marks:78},
+{student_id:104,name:"Amit",age:20,city:"Mumbai",course:"BCA",marks:88},
+{student_id:105,name:"Priya",age:19,city:"Panvel",course:"BCom",marks:95}
+])
+
+// Display All Documents
+db.students.find()
+
+// Find by City
+db.students.find({city:"Mumbai"})
+
+// Find Marks Greater Than 85
+db.students.find({marks:{$gt:85}})
+
+// Find Using AND
+db.students.find({$and:[{city:"Panvel"},{marks:{$gte:90}}]})
+
+// Find Using OR
+db.students.find({$or:[{city:"Mumbai"},{city:"Pune"}]})
+
+// Projection
+db.students.find({},{name:1,marks:1,_id:0})
+
+// Sort
+db.students.find().sort({marks:-1})
+
+// Limit
+db.students.find().limit(3)
+
+// Skip
+db.students.find().skip(2)
+
+// Update
+db.students.updateOne(
+{student_id:101},
+{$set:{marks:96}}
+)
+
+// Delete
+db.students.deleteOne({student_id:103})
+
+// Aggregation
+db.students.aggregate([
+{$match:{marks:{$gte:80}}},
+{$group:{_id:"$city",average_marks:{$avg:"$marks"}}},
+{$sort:{average_marks:-1}}
+])
+
+// Create Index
+db.students.createIndex({name:1})
+
+// View Indexes
+db.students.getIndexes()
+
+
+
+
+
+#CASSANDRA PRACTICE
+
+CREATE KEYSPACE college_db
+WITH REPLICATION={
+'class':'SimpleStrategy',
+'replication_factor':1
+};
+
+USE college_db;
+
+CREATE TABLE students(
+student_id INT PRIMARY KEY,
+name TEXT,
+city TEXT,
+marks INT
+);
+
+INSERT INTO students(student_id,name,city,marks)
+VALUES(101,'Aarya','Panvel',92);
+
+INSERT INTO students(student_id,name,city,marks)
+VALUES(102,'Rahul','Mumbai',85);
+
+SELECT * FROM students;
+
+SELECT name,marks FROM students;
+
+UPDATE students
+SET marks=95
+WHERE student_id=101;
+
+DELETE FROM students
+WHERE student_id=102;
+
+
+
+
+
+#REDIS PRACTICE
+
+PING
+
+SET name "Aarya"
+
+SET city "Panvel"
+
+SET marks 92
+
+GET name
+
+GET city
+
+KEYS *
+
+EXISTS name
+
+TYPE name
+
+DEL city
+
+RENAME name student_name
+
+EXPIRE student_name 60
+
+TTL student_name
+
+PERSIST student_name
+
+FLUSHDB
+FLUSHALL
+
+
+
+
+#NEO4J PRACTICE
+
+CREATE (:Student {id:101,name:'Aarya',city:'Panvel'});
+
+CREATE (:Student {id:102,name:'Rahul',city:'Mumbai'});
+
+CREATE (:Course {name:'Python'});
+
+MATCH (s:Student {name:'Aarya'}),
+(c:Course {name:'Python'})
+CREATE (s)-[:ENROLLED_IN]->(c);
+
+MATCH (n)
+RETURN n;
+
+MATCH (s:Student)
+WHERE s.city='Mumbai'
+RETURN s;
+
+MATCH (s:Student {name:'Rahul'})
+SET s.city='Navi Mumbai'
+RETURN s;
+
+MATCH (s:Student {name:'Rahul'})
+SET s.marks=90
+RETURN s;
+
+MATCH (s:Student)
+RETURN s.name,s.city;
+
+MATCH (s:Student)-[:ENROLLED_IN]->(c:Course)
+RETURN s,c;
+
+MATCH (s:Student {name:'Rahul'})
+DELETE s;
+
+MATCH (n)
+DETACH DELETE n;
+
+#End of Program
