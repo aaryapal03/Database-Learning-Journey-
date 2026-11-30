@@ -1,0 +1,64 @@
+
+# Check Redis Server
+PING
+
+# Output:
+# PONG
+# Set Key-Value Pair
+SET name "Aarya"
+SET city "Panvel"
+SET course "BCA Data Science"
+SET marks 92
+
+
+# Get Value
+GET name
+GET city
+GET course
+GET marks
+
+
+# Display All Keys
+KEYS *
+
+
+# Check if Key Exists
+EXISTS name
+EXISTS age
+
+
+# Delete Key
+DEL city
+
+
+# Check Data Type
+TYPE name
+TYPE marks
+
+
+# Rename Key
+RENAME name student_name
+
+
+# Set Expiry Time (60 Seconds)
+EXPIRE student_name 60
+
+
+# Check Remaining Time
+TTL student_name
+
+
+# Remove Expiry
+PERSIST student_name
+
+
+# Display All Keys Again
+KEYS *
+
+
+# Remove All Keys from Current Database
+FLUSHDB
+
+
+# Remove All Keys from All Databases
+FLUSHALL
